@@ -4701,15 +4701,15 @@ spiceprefix=X
 }
 C {lab_pin.sym} -2810 -430 0 0 {name=p7 lab=down}
 C {lab_pin.sym} -2950 -570 0 0 {name=p8 lab=up}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -2910 -570 0 0 {name=x7 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -2910 -570 0 0 {name=x7 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {capa.sym} -2580 -470 0 0 {name=C1
 m=1
 value=2p
 footprint=1206
 device="ceramic capacitor"}
 C {gnd.sym} -2580 -440 0 0 {name=l8 lab=GND}
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} -3540 -20 0 0 {name=x53 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} -3540 140 2 1 {name=x1 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_dfrbp_1.sym} -3540 -20 0 0 {name=x53 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_dfrbp_1.sym} -3540 140 2 1 {name=x1 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {lab_pin.sym} -3630 140 0 0 {name=p14 lab=VDD}
 C {lab_pin.sym} -3280 -40 2 0 {name=p10 lab=up}
 C {lab_pin.sym} -3280 160 2 0 {name=p12 lab=down}
@@ -8913,9 +8913,9 @@ m=1
 model=sg13_lv_pmos
 spiceprefix=X
 }
-C {sg13g2_stdcells/sg13g2_nand3_1.sym} -3340 60 2 0 {name=x19 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_nand3_1.sym} -3340 60 2 0 {name=x19 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {lab_pin.sym} -3280 60 2 0 {name=p24 lab=rstn}
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} -3850 0 0 0 {name=x2 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_dfrbp_1.sym} -3850 0 0 0 {name=x2 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {lab_pin.sym} -3940 20 0 0 {name=p25 lab=rstn}
 C {lab_pin.sym} -3940 0 0 0 {name=p26 lab=VDD}
 C {devices/ammeter.sym} -3540 -610 0 0 {name=Vmcur2}

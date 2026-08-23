@@ -215,7 +215,7 @@ m=1}
 C {lab_pin.sym} -460 -10 2 0 {name=p6 lab=VDD}
 C {gnd.sym} -520 20 0 0 {name=l4 lab=GND}
 C {gnd.sym} -470 180 0 0 {name=l5 lab=GND}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -640 180 0 0 {name=x2 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -640 180 0 0 {name=x2 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {lab_pin.sym} -530 150 2 0 {name=p7 lab=VDD}
 C {sg13g2_pr/sg13_lv_pmos.sym} -540 -10 0 0 {name=M3103
 l=0.2u
@@ -234,7 +234,7 @@ model=sg13_lv_nmos
 spiceprefix=X
 }
 C {devices/ammeter.sym} -850 -220 3 0 {name=Vcurrentsource}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -620 -150 0 0 {name=x3 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -620 -150 0 0 {name=x3 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {simulator_commands_shown.sym} 20 100 0 0 {name=Simulator
 simulator=ngspice
 only_toplevel=false 
@@ -442,7 +442,7 @@ tclcommand="
   xschem redraw
 "
 }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -760 180 0 0 {name=x4 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -880 -150 0 0 {name=x5 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -800 -150 0 0 {name=x6 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -840 180 0 0 {name=x7 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -760 180 0 0 {name=x4 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -880 -150 0 0 {name=x5 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -800 -150 0 0 {name=x6 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -840 180 0 0 {name=x7 VDD=VDD VSS=VSS prefix=sg13g2_ }

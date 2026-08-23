@@ -33,11 +33,11 @@ N 140 -20 170 -60 {lab=UP}
 N 140 -60 170 -20 {lab=DOWN}
 C {ipin.sym} -660 -230 0 0 {name=p3 lab=VDD}
 C {ipin.sym} -660 140 0 0 {name=p4 lab=VSS}
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} -90 -100 0 0 {name=x200 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_dfrbp_1.sym} -90 60 2 1 {name=x201 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_tiehi.sym} -580 -80 0 0 {name=x206 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_dfrbpq_1.sym} -400 -80 0 0 {name=x204 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_tiehi.sym} -250 60 0 0 {name=x205 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_dfrbp_1.sym} -90 -100 0 0 {name=x200 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_dfrbp_1.sym} -90 60 2 1 {name=x201 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_tiehi.sym} -580 -80 0 0 {name=x206 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_dfrbpq_1.sym} -400 -80 0 0 {name=x204 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_tiehi.sym} -250 60 0 0 {name=x205 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {opin.sym} 170 -120 0 0 {name=p1 lab=UP}
 C {opin.sym} 170 80 0 0 {name=p2 lab=DOWN}
 C {opin.sym} 0 -100 0 0 {name=p7 lab=UP_INV}

@@ -332,30 +332,30 @@ C {gnd.sym} -710 640 2 0 {name=l9 lab=GND}
 C {lab_pin.sym} -710 610 2 0 {name=p12 lab=VDD}
 C {gnd.sym} -710 730 0 0 {name=l10 lab=GND}
 C {lab_pin.sym} -740 620 0 0 {name=p14 lab=VDD}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -970 -290 0 0 {name=x32 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -890 -290 0 0 {name=x1 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -460 -290 0 0 {name=x2 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -380 -290 0 0 {name=x3 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -970 -290 0 0 {name=x32 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -890 -290 0 0 {name=x1 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -460 -290 0 0 {name=x2 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -380 -290 0 0 {name=x3 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {lab_pin.sym} -1390 -50 0 0 {name=p15 lab=VSS}
 C {res.sym} -1320 -50 1 0 {name=R1
 value=0.00001
 footprint=1206
 device=resistor
 m=1}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -970 -470 0 0 {name=x4 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -890 -470 0 0 {name=x5 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -970 -470 0 0 {name=x4 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -890 -470 0 0 {name=x5 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {lab_pin.sym} -1030 -380 0 0 {name=p16 lab=in}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -460 -470 0 0 {name=x6 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -380 -470 0 0 {name=x7 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -460 -470 0 0 {name=x6 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -380 -470 0 0 {name=x7 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {lab_pin.sym} -300 -470 2 0 {name=p17 lab=out_nomux}
 C {lab_pin.sym} -300 -290 2 0 {name=p18 lab=out_transgatemux4_1}
-C {sg13g2_stdcells/sg13g2_mux4_1.sym} -690 2320 0 0 {name=x24 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_mux4_1.sym} -690 2320 0 0 {name=x24 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {lab_pin.sym} -730 2300 0 0 {name=p19 lab=VDD}
 C {gnd.sym} -730 2450 0 0 {name=l11 lab=GND}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -910 2260 0 0 {name=x8 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -830 2260 0 0 {name=x9 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -450 2320 0 0 {name=x10 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -370 2320 0 0 {name=x11 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -910 2260 0 0 {name=x8 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -830 2260 0 0 {name=x9 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -450 2320 0 0 {name=x10 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -370 2320 0 0 {name=x11 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {lab_pin.sym} -290 2320 2 0 {name=p20 lab=out_standardcellmux4_1}
 C {sg13g2_pr/sg13_lv_nmos.sym} -710 1200 3 0 {name=M7
 l=0.13u
@@ -377,8 +377,8 @@ C {lab_pin.sym} -710 1220 2 0 {name=p23 lab=VDD}
 C {gnd.sym} -710 1000 2 0 {name=l12 lab=GND}
 C {gnd.sym} -710 1130 2 0 {name=l13 lab=GND}
 C {lab_pin.sym} -710 1100 2 0 {name=p24 lab=VDD}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -970 1100 0 0 {name=x12 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -890 1100 0 0 {name=x13 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -970 1100 0 0 {name=x12 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -890 1100 0 0 {name=x13 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {sg13g2_pr/sg13_lv_nmos.sym} -710 1480 3 0 {name=M9
 l=0.13u
 w=0.74u
@@ -482,7 +482,7 @@ C {gnd.sym} -350 1800 0 0 {name=l21 lab=GND}
 C {lab_pin.sym} -380 1690 0 0 {name=p36 lab=VDD}
 C {lab_pin.sym} -350 1520 2 0 {name=p32 lab=VDD}
 C {gnd.sym} -350 1300 2 0 {name=l22 lab=GND}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -130 1550 0 0 {name=x14 VDD=VDD VSS=VSS prefix=sg13g2_ }
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -50 1550 0 0 {name=x15 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -130 1550 0 0 {name=x14 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -50 1550 0 0 {name=x15 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {lab_pin.sym} 70 1550 2 0 {name=p37 lab=out_transgatemuxtree2_1}
 C {lab_pin.sym} -710 1570 2 0 {name=p38 lab=VDD}

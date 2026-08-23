@@ -2,8 +2,6 @@
 
 This is mixed-signal design, with the `hx_delay_bank` analog macro block being layout by hand, and the digital register control logic written in verilog. Librelane performs place-and-route for the digital block, and integrates the hand-crafted analog macro block.
 
-Caution ⚠️: The IHP Open PDK is in active development, and the PDK's directory structure is expected to change, so scripts/commands may need to be updated.
-
 ## Project Structure
 
 
@@ -19,7 +17,7 @@ Caution ⚠️: The IHP Open PDK is in active development, and the PDK's directo
 
 ## Build Process
 
-The project was created and tested on Ubuntu 24.04.4 LTS. The following tools and libraries were used:
+The project was created and tested on Ubuntu 24.04.4 LTS. [IHP's guide](https://ihp-open-pdk-docs.readthedocs.io/en/latest/install.html) provide some helpful installation instructions, if not, refer to other official sources. The following tools and libraries were used:
 
 | Dependency                                                | Description                                                |
 | :-------------------------------------------------------- | ---------------------------------------------------------- |
@@ -34,6 +32,14 @@ The project was created and tested on Ubuntu 24.04.4 LTS. The following tools an
 | [Xyce](https://xyce.sandia.gov/)                          | SPICE-compatible high-performance analog circuit simulator |
 
 While most simulations have been written for Ngspice, Xyce was sometimes used.
+
+Caution ⚠️: The IHP Open PDK is in active development, and the PDK's directory structure may change, so scripts/commands may need to be updated in the future. [This version of IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/970a7688e7dcce2a6172797df9ef47bde2f60f9f) was used.
+
+Caution ⚠️: For the purposes of this submission, the environmental variable `PDK` is set to `ihp-sg13g2`. This submission is targeting SG13G2 not SG13CMOS5L. (But it could be adapted for SG13CMOS5L)
+
+Tips 🛈: To massively speed up Ngspice simulation, edit the file `$PDK_ROOT/$PDK/libs.tech/ngspice/.spiceinit`, and enable multithreading using `set num_threads=16` (accordingly to your system), and enable KLU solver using `option klu`, but KLU solver may not work correctly for all scenarios.
+
+Tips 🛈: Xyce installation is troublesome, if you want to use, you have to compile the **parallel** version of Xyce by yourself. Ngspice is easier to install.
 
 ### Automation script to create analog macro block
 
@@ -58,7 +64,7 @@ IHP PDK has a Klayout tool that enables quick DRC checks for whole macro / part 
 
 ### Manual task: LVS check in Klayout
 
-IHP PDK also has a Klayout tool that enables quick LVS checks for whole macro / part of the macro.
+IHP PDK also has a Klayout tool that enables quick LVS checks for whole macro / part of the macro. You may need to disable tap extraction for the checks to pass.
 
 ### Manual task: Updating .sym port declaration
 
@@ -74,9 +80,9 @@ format="@name @@VDD @@VSS @@DELAY_CELL_OUT_INV @@DELAY_CELL_OUT @@DELAY_CELL_IN 
 
 To launch Xschem, navigate to the downloaded project directory in your command terminal and enter the following (change the path as necessary):
 
-```
+```shell
 export XSCHEM_USER_LIBRARY_PATH=/home/hx2003/Desktop/ttihp-delay/schematics
-xschem schematics/delay_line_with_mux_dll_test.sch --rcfile $PDK_ROOT/ihp-sg13g2/libs.tech/xschem/xschemrc
+xschem schematics/delay_line_with_mux_dll_test.sch --rcfile $PDK_ROOT/$PDK/libs.tech/xschem/xschemrc
 ```
 
 Note: All cells/schematic/symbols are prefixed with hx_ to avoid conflicts with the Xschem library. For example ‘delay_line’ is an existing device in Xschem.
@@ -91,16 +97,16 @@ Other than the schematics of the actual analog macro, the following schematics a
 
 ### Manual task: Running analog simulation for entire design
 
-To verify the integration of the analog macro and digital blocks, an analog simulation can be run on the full design post-layout. This essentially tests the file used for submission to Tiny Tapeout. It took about 6 hours to simulate 3000ns at 10ps timestep.
+To verify the integration of the analog macro and digital blocks, an analog simulation can be run on the full design post-layout. The full design is generated from Librelane place-and-route process. This essentially tests the file used for submission to Tiny Tapeout. It took about 6 hours to simulate 3000ns at 10ps timestep.
 
 1. Either run the hardening locally, or download the `tt_submission` artifact from Github Actions. Copy `tt_um_hx2003_delay.gds` into `/tile_simulation` directory.
 2. Run `tile_parasitic_extraction.ipynb` to generate the `tt_um_hx2003_delay.pex.spice` file for simulation.
 3. Check the the port declaration in `tt_um_hx2003_delay.sym` is in the same order as `tt_um_hx2003_delay.pex.spice`. If not, manually update it.
 4. Launch Xschem by navigating to the downloaded project directory in your command terminal and enter the following (change the path as necessary):
 
-```
+```shell
 export XSCHEM_USER_LIBRARY_PATH=/home/hx2003/Desktop/ttihp-delay/tile_simulation
-xschem tile_simulation/tile_test.sch --rcfile $PDK_ROOT/ihp-sg13g2/libs.tech/xschem/xschemrc
+xschem tile_simulation/tile_test.sch --rcfile $PDK_ROOT/$PDK/libs.tech/xschem/xschemrc
 ```
 
 5. Ctrl + Left Click the corresponding arrow to start simulation. (Now, for some reason Xyce simulator is getting stuck, so I used Ngspice instead).

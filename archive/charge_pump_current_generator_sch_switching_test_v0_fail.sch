@@ -355,7 +355,7 @@ value="tcleval(
 )"}
 C {devices/vsource.sym} -1390 -200 0 0 {name=V4 value="PULSE(0 1.2 0n 100p 100p 5ns 20ns)"}
 C {lab_pin.sym} -1390 -230 0 0 {name=p8 lab=up}
-C {sg13g2_stdcells/sg13g2_inv_1.sym} -1220 -230 0 0 {name=x7 VDD=VDD VSS=VSS prefix=sg13g2_ }
+C {sg13g2_inv_1.sym} -1220 -230 0 0 {name=x7 VDD=VDD VSS=VSS prefix=sg13g2_ }
 C {devices/ammeter.sym} -1070 70 0 0 {name=Vchargeup}
 C {devices/ammeter.sym} -1070 130 0 0 {name=Vchargedown}
 C {devices/ammeter.sym} -980 100 3 0 {name=Vcharge}
