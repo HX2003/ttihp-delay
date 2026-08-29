@@ -19,6 +19,7 @@ This is mixed-signal design, with the `hx_delay_bank` analog macro block being l
 
 The project was created and tested on Ubuntu 24.04.4 LTS. [IHP's guide](https://ihp-open-pdk-docs.readthedocs.io/en/latest/install.html) provide some helpful installation instructions, if not, refer to other official sources. The following tools and libraries were used:
 
+
 | Dependency                                                | Description                                                |
 | :-------------------------------------------------------- | ---------------------------------------------------------- |
 | [IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK)  | PDK for SG13G2 / SG13CMOS5L process node                   |
@@ -64,7 +65,15 @@ IHP PDK has a Klayout tool that enables quick DRC checks for whole macro / part 
 
 ### Manual task: LVS check in Klayout
 
-IHP PDK also has a Klayout tool that enables quick LVS checks for whole macro / part of the macro. You may need to disable tap extraction for the checks to pass.
+IHP PDK also has a Klayout tool that enables quick LVS checks for whole macro / part of the macro. Ensure the LVS is run with the following options:
+
+
+| Option                     | Reason                                                                                                                                                                                                                                                                                                                                                                                    |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Run mode set to`flat`      | Flat is the default config. The hierarchy of gds layout is not exactly like the xschem schematics, while mostly similar, there are some differences, especially with the mux, since it was designed before the schematics were even drawn, for example, there is no`hx_mux_predecoder.sch` yet, the schematics can be improved to make it be aligned with the hierarchy of gds layout. |
+| Tap extraction is disabled | It is difficult to represent taps in the schematic, as they depend on the layout, e.g tap ring, whose size is only known after layout.                                                                                                                                                                                                                                                   |
+
+You should compare the layout with the netlists that are generated in the `/build/spice_schematic_netlist/` directory. Please note however, LVS does not fully pass, due to the resistor `sub!` substrate tap mismatch issue. Moreover, I'm facing some issue with LVS getting stuck and not being able to complete.
 
 ### Manual task: Updating .sym port declaration
 
@@ -97,7 +106,7 @@ Other than the schematics of the actual analog macro, the following schematics a
 
 ### Manual task: Running analog simulation for entire design
 
-To verify the integration of the analog macro and digital blocks, an analog simulation can be run on the full design post-layout. The full design is generated from Librelane place-and-route process. This essentially tests the file used for submission to Tiny Tapeout. It took about 6 hours to simulate 3000ns at 10ps timestep.
+To verify the integration of the analog macro and digital blocks, an analog simulation can be run on the full design post-layout. The full design is generated from Librelane place-and-route process. This essentially tests the file used for submission to Tiny Tapeout. It took > 12 hours to simulate 3000ns at 10ps timestep.
 
 1. Either run the hardening locally, or download the `tt_submission` artifact from Github Actions. Copy `tt_um_hx2003_delay.gds` into `/tile_simulation` directory.
 2. Run `tile_parasitic_extraction.ipynb` to generate the `tt_um_hx2003_delay.pex.spice` file for simulation.
